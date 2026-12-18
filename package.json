@@ -1,7 +1,7 @@
 {
   "name": "@stackline/grunt-contrib-clean",
   "description": "Clean files and folders",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": {
     "name": "Grunt Team",
     "url": "https://gruntjs.com/"
@@ -21,8 +21,7 @@
     "test:package": "node scripts/test-package.mjs"
   },
   "dependencies": {
-    "async": "^3.2.3",
-    "rimraf": "^2.6.2"
+    "async": "^3.2.3"
   },
   "devDependencies": {
     "grunt": "1.6.3",
@@ -68,5 +67,8 @@
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org"
+  },
+  "overrides": {
+    "glob@>=7.0.0 <8.0.0": "14.0.9"
   }
 }

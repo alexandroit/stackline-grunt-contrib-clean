@@ -10,9 +10,18 @@
 
 **[Documentation](https://alexandro.net/docs/vanilla/grunt-contrib-clean/)** | **[npm](https://www.npmjs.com/package/@stackline/grunt-contrib-clean)** | **[Issues](https://github.com/alexandroit/stackline-grunt-contrib-clean/issues)** | **[Repository](https://github.com/alexandroit/stackline-grunt-contrib-clean)**
 
-**Current package version:** `1.0.2`
+**Current package version:** `1.0.3`
 
 ---
+
+## What's new in 1.0.3
+
+Security maintenance release. The `clean` task options and behavior are unchanged; the runtime no longer depends on `rimraf`.
+
+- The `clean` task removes paths with Node.js built-ins (`fs.rm`, falling back to `fs.rmdir`/`fs.unlink` before Node.js 14.14) instead of `rimraf` 2, so consumer installs no longer pull the vulnerable `glob` 7 (CVE-2026-144291). Grunt still expands the task patterns first; each resulting path is removed literally.
+- Development and build dependencies moved to fixed releases reported by `npm audit`.
+- CI and release builds run on the Node.js 24.24.0 security release (Node.js 22 and 26 lanes moved to 22.24.0 and 26.15.1 where tested).
+- `npm audit` of the development install reports 0 vulnerabilities (previously 4).
 
 ## Why this package?
 
@@ -22,12 +31,12 @@
 
 | Item | Value |
 | :--- | :--- |
-| Package | `@stackline/grunt-contrib-clean@1.0.2` |
+| Package | `@stackline/grunt-contrib-clean@1.0.3` |
 | API target | `grunt-contrib-clean@2.0.1` |
 | Supported Node.js | `>=12` |
 | License | `MIT` |
 | Main entry | `tasks/clean.js` |
-| Runtime dependencies | `async, rimraf` |
+| Runtime dependencies | `async` |
 | Peer dependencies | `grunt >=0.4.5` |
 
 ## Installation
